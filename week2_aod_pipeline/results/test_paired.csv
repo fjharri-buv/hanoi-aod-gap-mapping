@@ -1,0 +1,173 @@
+stratum,method,against,metric,diff,lo,hi,verdict
+All,Nearest neighbour,IDW,mae,0.0035,0.0028,0.0043,worse
+All,Nearest neighbour,IDW,iou_tuned,-0.0072,-0.0185,0.0091,tie
+All,Nearest neighbour,IDW,iou_band,-0.0079,-0.0243,0.0131,tie
+All,Time-based fill,IDW,mae,0.1217,0.1006,0.1442,worse
+All,Time-based fill,IDW,iou_tuned,-0.2849,-0.3689,-0.2062,worse
+All,Time-based fill,IDW,iou_band,-0.3578,-0.463,-0.2539,worse
+All,Time + IDW,IDW,mae,0.1048,0.0811,0.1281,worse
+All,Time + IDW,IDW,iou_tuned,-0.2425,-0.3192,-0.1631,worse
+All,Time + IDW,IDW,iou_band,-0.2988,-0.3955,-0.202,worse
+All,CAMS + offset,IDW,mae,0.038,0.0303,0.0483,worse
+All,CAMS + offset,IDW,iou_tuned,-0.1705,-0.2268,-0.1125,worse
+All,CAMS + offset,IDW,iou_band,-0.2119,-0.2877,-0.1394,worse
+All,CAMS-anchored IDW,IDW,mae,-0.0009,-0.0016,-0.0004,better
+All,CAMS-anchored IDW,IDW,iou_tuned,0.0046,0.0011,0.0092,better
+All,CAMS-anchored IDW,IDW,iou_band,0.0064,0.0023,0.0117,better
+All,U-Net fill,IDW,mae,-0.0025,-0.003,-0.0018,better
+All,U-Net fill,IDW,iou_tuned,0.0056,-0.003,0.0132,tie
+All,U-Net fill,IDW,iou_band,0.0047,-0.0048,0.0136,tie
+All,U-Net fill,CAMS-anchored IDW,mae,-0.0015,-0.0024,-0.0003,better
+All,U-Net fill,CAMS-anchored IDW,iou_tuned,0.001,-0.0113,0.0103,tie
+All,U-Net fill,CAMS-anchored IDW,iou_band,-0.0018,-0.0164,0.0089,tie
+All,U-Net fill (heavy),IDW,mae,-0.002,-0.0026,-0.0013,better
+All,U-Net fill (heavy),IDW,iou_tuned,0.0031,-0.0042,0.0095,tie
+All,U-Net fill (heavy),IDW,iou_band,0.0031,-0.0057,0.0106,tie
+All,U-Net fill (heavy),U-Net fill,mae,0.0005,0.0002,0.0007,worse
+All,U-Net fill (heavy),U-Net fill,iou_tuned,-0.0025,-0.0049,-0.0001,worse
+All,U-Net fill (heavy),U-Net fill,iou_band,-0.0015,-0.0048,0.0015,tie
+All,U-Net fill (heavy),CAMS-anchored IDW,mae,-0.001,-0.0019,0.0,tie
+All,U-Net fill (heavy),CAMS-anchored IDW,iou_tuned,-0.0014,-0.013,0.0067,tie
+All,U-Net fill (heavy),CAMS-anchored IDW,iou_band,-0.0033,-0.0163,0.0059,tie
+All,U-Net fill (CAMS base),IDW,mae,-0.0029,-0.0036,-0.0022,better
+All,U-Net fill (CAMS base),IDW,iou_tuned,0.0112,0.0061,0.0169,better
+All,U-Net fill (CAMS base),IDW,iou_band,0.0131,0.0069,0.0207,better
+All,U-Net fill (CAMS base),U-Net fill,mae,-0.0004,-0.0015,0.0004,tie
+All,U-Net fill (CAMS base),U-Net fill,iou_tuned,0.0056,-0.0012,0.0159,tie
+All,U-Net fill (CAMS base),U-Net fill,iou_band,0.0085,-0.0001,0.0209,tie
+All,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.0019,-0.0024,-0.0015,better
+All,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,0.0066,0.0024,0.0114,better
+All,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,0.0067,0.0019,0.0122,better
+All,U-Net segment,IDW,iou_tuned,-0.0005,-0.0119,0.0083,tie
+All,U-Net segment,IDW,iou_band,-0.0057,-0.0181,0.0025,tie
+All,U-Net segment,U-Net fill,iou_tuned,-0.0061,-0.0096,-0.0026,worse
+All,U-Net segment,U-Net fill,iou_band,-0.0104,-0.0154,-0.0059,worse
+0–4 km,Nearest neighbour,IDW,mae,0.0032,0.0024,0.004,worse
+0–4 km,Nearest neighbour,IDW,iou_tuned,-0.0176,-0.0277,-0.0095,worse
+0–4 km,Nearest neighbour,IDW,iou_band,-0.0203,-0.0369,-0.0077,worse
+0–4 km,Time-based fill,IDW,mae,0.1341,0.1116,0.1572,worse
+0–4 km,Time-based fill,IDW,iou_tuned,-0.3469,-0.4422,-0.2492,worse
+0–4 km,Time-based fill,IDW,iou_band,-0.4147,-0.5382,-0.303,worse
+0–4 km,Time + IDW,IDW,mae,0.1152,0.0933,0.1388,worse
+0–4 km,Time + IDW,IDW,iou_tuned,-0.294,-0.3798,-0.2087,worse
+0–4 km,Time + IDW,IDW,iou_band,-0.343,-0.4487,-0.2382,worse
+0–4 km,CAMS + offset,IDW,mae,0.0433,0.036,0.0519,worse
+0–4 km,CAMS + offset,IDW,iou_tuned,-0.2033,-0.2706,-0.1434,worse
+0–4 km,CAMS + offset,IDW,iou_band,-0.2414,-0.3302,-0.1578,worse
+0–4 km,CAMS-anchored IDW,IDW,mae,-0.0001,-0.0002,-0.0,better
+0–4 km,CAMS-anchored IDW,IDW,iou_tuned,0.0007,-0.0005,0.0019,tie
+0–4 km,CAMS-anchored IDW,IDW,iou_band,0.001,0.0003,0.0021,better
+0–4 km,U-Net fill,IDW,mae,-0.0015,-0.0017,-0.0013,better
+0–4 km,U-Net fill,IDW,iou_tuned,0.0077,0.0044,0.0114,better
+0–4 km,U-Net fill,IDW,iou_band,0.0061,0.0028,0.0099,better
+0–4 km,U-Net fill,CAMS-anchored IDW,mae,-0.0014,-0.0015,-0.0012,better
+0–4 km,U-Net fill,CAMS-anchored IDW,iou_tuned,0.007,0.0036,0.0106,better
+0–4 km,U-Net fill,CAMS-anchored IDW,iou_band,0.005,0.0023,0.0085,better
+0–4 km,U-Net fill (heavy),IDW,mae,-0.0007,-0.0007,-0.0006,better
+0–4 km,U-Net fill (heavy),IDW,iou_tuned,0.0045,0.0025,0.007,better
+0–4 km,U-Net fill (heavy),IDW,iou_band,0.0035,0.0016,0.0058,better
+0–4 km,U-Net fill (heavy),U-Net fill,mae,0.0008,0.0007,0.001,worse
+0–4 km,U-Net fill (heavy),U-Net fill,iou_tuned,-0.0032,-0.0048,-0.0017,worse
+0–4 km,U-Net fill (heavy),U-Net fill,iou_band,-0.0026,-0.0047,-0.001,worse
+0–4 km,U-Net fill (heavy),CAMS-anchored IDW,mae,-0.0006,-0.0007,-0.0005,better
+0–4 km,U-Net fill (heavy),CAMS-anchored IDW,iou_tuned,0.0038,0.0016,0.0066,better
+0–4 km,U-Net fill (heavy),CAMS-anchored IDW,iou_band,0.0025,0.0009,0.0043,better
+0–4 km,U-Net fill (CAMS base),IDW,mae,-0.0008,-0.0009,-0.0007,better
+0–4 km,U-Net fill (CAMS base),IDW,iou_tuned,0.0071,0.004,0.0105,better
+0–4 km,U-Net fill (CAMS base),IDW,iou_band,0.006,0.0026,0.0102,better
+0–4 km,U-Net fill (CAMS base),U-Net fill,mae,0.0007,0.0006,0.0008,worse
+0–4 km,U-Net fill (CAMS base),U-Net fill,iou_tuned,-0.0006,-0.0017,0.0005,tie
+0–4 km,U-Net fill (CAMS base),U-Net fill,iou_band,-0.0,-0.0009,0.0009,tie
+0–4 km,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.0007,-0.0008,-0.0006,better
+0–4 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,0.0064,0.0034,0.01,better
+0–4 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,0.005,0.0021,0.0087,better
+0–4 km,U-Net segment,IDW,iou_tuned,0.0053,0.0018,0.0103,better
+0–4 km,U-Net segment,IDW,iou_band,0.0024,0.0008,0.0045,better
+0–4 km,U-Net segment,U-Net fill,iou_tuned,-0.0024,-0.005,0.0009,tie
+0–4 km,U-Net segment,U-Net fill,iou_band,-0.0037,-0.0062,-0.0016,worse
+4–16 km,Nearest neighbour,IDW,mae,0.0047,0.0038,0.0056,worse
+4–16 km,Nearest neighbour,IDW,iou_tuned,0.0136,-0.019,0.0696,tie
+4–16 km,Nearest neighbour,IDW,iou_band,0.0222,-0.0287,0.1116,tie
+4–16 km,Time-based fill,IDW,mae,0.0997,0.0798,0.1205,worse
+4–16 km,Time-based fill,IDW,iou_tuned,-0.1838,-0.2507,-0.1168,worse
+4–16 km,Time-based fill,IDW,iou_band,-0.2478,-0.3313,-0.1679,worse
+4–16 km,Time + IDW,IDW,mae,0.0836,0.0642,0.105,worse
+4–16 km,Time + IDW,IDW,iou_tuned,-0.1496,-0.2186,-0.0826,worse
+4–16 km,Time + IDW,IDW,iou_band,-0.2021,-0.2819,-0.127,worse
+4–16 km,CAMS + offset,IDW,mae,0.0271,0.0176,0.04,worse
+4–16 km,CAMS + offset,IDW,iou_tuned,-0.1126,-0.1659,-0.0654,worse
+4–16 km,CAMS + offset,IDW,iou_band,-0.1564,-0.2217,-0.0963,worse
+4–16 km,CAMS-anchored IDW,IDW,mae,-0.0019,-0.003,-0.0008,better
+4–16 km,CAMS-anchored IDW,IDW,iou_tuned,0.0067,0.0016,0.013,better
+4–16 km,CAMS-anchored IDW,IDW,iou_band,0.0094,0.0031,0.017,better
+4–16 km,U-Net fill,IDW,mae,-0.0045,-0.0057,-0.0033,better
+4–16 km,U-Net fill,IDW,iou_tuned,0.0166,-0.0059,0.0451,tie
+4–16 km,U-Net fill,IDW,iou_band,0.0086,-0.0107,0.0267,tie
+4–16 km,U-Net fill,CAMS-anchored IDW,mae,-0.0026,-0.0043,-0.0006,better
+4–16 km,U-Net fill,CAMS-anchored IDW,iou_tuned,0.0099,-0.0157,0.0403,tie
+4–16 km,U-Net fill,CAMS-anchored IDW,iou_band,-0.0012,-0.0234,0.0185,tie
+4–16 km,U-Net fill (heavy),IDW,mae,-0.0048,-0.006,-0.0037,better
+4–16 km,U-Net fill (heavy),IDW,iou_tuned,0.0079,-0.0044,0.0205,tie
+4–16 km,U-Net fill (heavy),IDW,iou_band,0.013,-0.0036,0.0308,tie
+4–16 km,U-Net fill (heavy),U-Net fill,mae,-0.0003,-0.0009,0.0001,tie
+4–16 km,U-Net fill (heavy),U-Net fill,iou_tuned,-0.0087,-0.0331,0.0059,tie
+4–16 km,U-Net fill (heavy),U-Net fill,iou_band,0.0044,-0.0003,0.0101,tie
+4–16 km,U-Net fill (heavy),CAMS-anchored IDW,mae,-0.0029,-0.0046,-0.0011,better
+4–16 km,U-Net fill (heavy),CAMS-anchored IDW,iou_tuned,0.0013,-0.0145,0.0148,tie
+4–16 km,U-Net fill (heavy),CAMS-anchored IDW,iou_band,0.0032,-0.0197,0.0228,tie
+4–16 km,U-Net fill (CAMS base),IDW,mae,-0.0062,-0.0078,-0.0048,better
+4–16 km,U-Net fill (CAMS base),IDW,iou_tuned,0.0218,0.0105,0.0341,better
+4–16 km,U-Net fill (CAMS base),IDW,iou_band,0.0278,0.0129,0.0447,better
+4–16 km,U-Net fill (CAMS base),U-Net fill,mae,-0.0018,-0.0039,-0.0003,better
+4–16 km,U-Net fill (CAMS base),U-Net fill,iou_tuned,0.0052,-0.0179,0.0273,tie
+4–16 km,U-Net fill (CAMS base),U-Net fill,iou_band,0.0204,0.0068,0.0417,better
+4–16 km,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.0044,-0.0053,-0.0035,better
+4–16 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,0.0152,0.0037,0.0258,better
+4–16 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,0.0184,0.0033,0.032,better
+4–16 km,U-Net segment,IDW,iou_tuned,0.006,-0.0133,0.0308,tie
+4–16 km,U-Net segment,IDW,iou_band,-0.0099,-0.0239,0.003,tie
+4–16 km,U-Net segment,U-Net fill,iou_tuned,-0.0106,-0.0162,-0.0055,worse
+4–16 km,U-Net segment,U-Net fill,iou_band,-0.0189,-0.0293,-0.01,worse
+> 16 km,Nearest neighbour,IDW,mae,0.0033,0.0005,0.0061,worse
+> 16 km,Nearest neighbour,IDW,iou_tuned,-0.0028,-0.0156,0.0119,tie
+> 16 km,Nearest neighbour,IDW,iou_band,-0.0132,-0.0326,0.0026,tie
+> 16 km,Time-based fill,IDW,mae,0.0527,0.0328,0.0753,worse
+> 16 km,Time-based fill,IDW,iou_tuned,-0.054,-0.1104,0.0002,tie
+> 16 km,Time-based fill,IDW,iou_band,-0.0847,-0.1745,0.0016,tie
+> 16 km,Time + IDW,IDW,mae,0.0527,0.0354,0.0745,worse
+> 16 km,Time + IDW,IDW,iou_tuned,-0.0392,-0.0942,0.0123,tie
+> 16 km,Time + IDW,IDW,iou_band,-0.0678,-0.1617,0.0166,tie
+> 16 km,CAMS + offset,IDW,mae,0.0123,-0.0029,0.0339,tie
+> 16 km,CAMS + offset,IDW,iou_tuned,-0.044,-0.099,0.0028,tie
+> 16 km,CAMS + offset,IDW,iou_band,-0.0545,-0.1272,0.0098,tie
+> 16 km,CAMS-anchored IDW,IDW,mae,-0.0068,-0.0118,-0.0027,better
+> 16 km,CAMS-anchored IDW,IDW,iou_tuned,0.0185,-0.0056,0.0462,tie
+> 16 km,CAMS-anchored IDW,IDW,iou_band,0.0249,-0.0002,0.0545,tie
+> 16 km,U-Net fill,IDW,mae,-0.005,-0.0106,0.0009,tie
+> 16 km,U-Net fill,IDW,iou_tuned,-0.0142,-0.055,0.0189,tie
+> 16 km,U-Net fill,IDW,iou_band,-0.0094,-0.0606,0.0331,tie
+> 16 km,U-Net fill,CAMS-anchored IDW,mae,0.0018,-0.0053,0.0095,tie
+> 16 km,U-Net fill,CAMS-anchored IDW,iou_tuned,-0.0327,-0.0874,0.0123,tie
+> 16 km,U-Net fill,CAMS-anchored IDW,iou_band,-0.0342,-0.1005,0.0188,tie
+> 16 km,U-Net fill (heavy),IDW,mae,-0.0057,-0.0108,0.0002,tie
+> 16 km,U-Net fill (heavy),IDW,iou_tuned,-0.011,-0.0368,0.0102,tie
+> 16 km,U-Net fill (heavy),IDW,iou_band,-0.0078,-0.0399,0.0199,tie
+> 16 km,U-Net fill (heavy),U-Net fill,mae,-0.0007,-0.003,0.0014,tie
+> 16 km,U-Net fill (heavy),U-Net fill,iou_tuned,0.0033,-0.0296,0.0429,tie
+> 16 km,U-Net fill (heavy),U-Net fill,iou_band,0.0016,-0.044,0.0528,tie
+> 16 km,U-Net fill (heavy),CAMS-anchored IDW,mae,0.0011,-0.0055,0.0091,tie
+> 16 km,U-Net fill (heavy),CAMS-anchored IDW,iou_tuned,-0.0294,-0.0789,0.0082,tie
+> 16 km,U-Net fill (heavy),CAMS-anchored IDW,iou_band,-0.0327,-0.086,0.0101,tie
+> 16 km,U-Net fill (CAMS base),IDW,mae,-0.0118,-0.0173,-0.0064,better
+> 16 km,U-Net fill (CAMS base),IDW,iou_tuned,0.0009,-0.0264,0.0242,tie
+> 16 km,U-Net fill (CAMS base),IDW,iou_band,0.0081,-0.0305,0.0403,tie
+> 16 km,U-Net fill (CAMS base),U-Net fill,mae,-0.0068,-0.0138,-0.0014,better
+> 16 km,U-Net fill (CAMS base),U-Net fill,iou_tuned,0.0151,-0.0289,0.0561,tie
+> 16 km,U-Net fill (CAMS base),U-Net fill,iou_band,0.0174,-0.0413,0.0739,tie
+> 16 km,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.005,-0.0091,-0.0008,better
+> 16 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,-0.0176,-0.0547,0.0118,tie
+> 16 km,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,-0.0168,-0.0637,0.0178,tie
+> 16 km,U-Net segment,IDW,iou_tuned,-0.0117,-0.0449,0.0196,tie
+> 16 km,U-Net segment,IDW,iou_band,-0.0112,-0.0511,0.026,tie
+> 16 km,U-Net segment,U-Net fill,iou_tuned,0.0025,-0.0144,0.0213,tie
+> 16 km,U-Net segment,U-Net fill,iou_band,-0.0018,-0.0246,0.0216,tie

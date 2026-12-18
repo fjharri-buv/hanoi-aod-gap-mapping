@@ -1,0 +1,27 @@
+# Secrets: API keys and logins must never be committed
+.openaq_key
+.cdsapirc
+.netrc
+.env
+*.key
+*token*
+*secret*
+
+# Data that is rebuilt locally or may not be redistributed
+data/CAMS/*.npz
+data/unet/
+data/OpenAQ/
+data/Nasa/
+*.hdf
+
+# Python, notebooks, OS, LaTeX
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*.bbl

@@ -1,0 +1,5 @@
+method,coverage,mae,mae_lo,mae_hi,rmse,bias,iou_fixed,iou_fixed_lo,iou_fixed_hi,precision_fixed,recall_fixed,area_error_fixed,dates_scored
+Nearest neighbour,1.0,0.0395,0.0339,0.0457,0.0612,-0.0012,0.7493,0.6906,0.8084,0.9124,0.9129,0.0006,23
+Inverse distance (IDW),1.0,0.0359,0.0309,0.0416,0.0562,-0.0011,0.7618,0.6999,0.8173,0.9166,0.9274,0.0118,23
+Time-based fill,0.9398,0.1584,0.1346,0.1829,0.1913,0.0067,0.3027,0.1957,0.4159,0.7047,0.7146,0.014,26
+Time + IDW,1.0,0.1408,0.1173,0.1654,0.1765,-0.0042,0.3486,0.2447,0.463,0.7065,0.7295,0.0327,26

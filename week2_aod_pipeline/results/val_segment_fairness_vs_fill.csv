@@ -1,0 +1,25 @@
+stratum,variant,metric,segment_minus_fill,lo,hi,verdict
+All,Segment pw10 (original),iou_tuned,-0.0156,-0.0253,-0.0059,fill better
+All,Segment pw10 (original),iou_band,-0.0136,-0.0287,-0.0003,fill better
+All,Segment pw1,iou_tuned,-0.0133,-0.024,-0.0041,fill better
+All,Segment pw1,iou_band,-0.0234,-0.0415,-0.0098,fill better
+All,Segment Dice+BCE,iou_tuned,-0.0168,-0.0324,-0.0036,fill better
+All,Segment Dice+BCE,iou_band,-0.0231,-0.049,-0.0038,fill better
+0–4 km,Segment pw10 (original),iou_tuned,-0.0145,-0.0225,-0.0071,fill better
+0–4 km,Segment pw10 (original),iou_band,-0.0094,-0.0205,-0.0012,fill better
+0–4 km,Segment pw1,iou_tuned,-0.0134,-0.022,-0.0068,fill better
+0–4 km,Segment pw1,iou_band,-0.0167,-0.0294,-0.0083,fill better
+0–4 km,Segment Dice+BCE,iou_tuned,-0.0158,-0.0275,-0.0065,fill better
+0–4 km,Segment Dice+BCE,iou_band,-0.0119,-0.0304,0.001,tie
+4–16 km,Segment pw10 (original),iou_tuned,-0.023,-0.0437,0.0026,tie
+4–16 km,Segment pw10 (original),iou_band,-0.0388,-0.068,-0.0072,fill better
+4–16 km,Segment pw1,iou_tuned,-0.022,-0.0543,0.008,tie
+4–16 km,Segment pw1,iou_band,-0.0477,-0.085,-0.0136,fill better
+4–16 km,Segment Dice+BCE,iou_tuned,-0.0274,-0.0702,0.0097,tie
+4–16 km,Segment Dice+BCE,iou_band,-0.059,-0.1104,-0.0115,fill better
+> 16 km,Segment pw10 (original),iou_tuned,-0.0285,-0.1035,0.0222,tie
+> 16 km,Segment pw10 (original),iou_band,-0.0344,-0.1293,0.0271,tie
+> 16 km,Segment pw1,iou_tuned,0.0057,-0.0009,0.0136,tie
+> 16 km,Segment pw1,iou_band,0.0065,-0.0052,0.0203,tie
+> 16 km,Segment Dice+BCE,iou_tuned,0.0012,-0.0145,0.0149,tie
+> 16 km,Segment Dice+BCE,iou_band,0.0039,-0.0119,0.0179,tie

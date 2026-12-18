@@ -1,0 +1,4 @@
+option,threshold,high_share_w1,high_share_w2
+"A · 90th pct, training patches outside Hanoi (pilot)",0.357,0.219,0.608
+"B · 90th pct, Hanoi box winter 2023-24 (chosen)",0.462,0.1,0.441
+"C · 95th pct, Hanoi box winter 2023-24 (sensitivity)",0.534,0.05,0.329

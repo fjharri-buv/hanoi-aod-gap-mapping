@@ -1,0 +1,44 @@
+ winter             cloud_share  windows  share
+2024-25                   < 20%      539  0.128
+2024-25 20–65% (main benchmark)      327  0.078
+2024-25                  65–90%      233  0.055
+2024-25                  90–99%      239  0.057
+2024-25                   ≥ 99%     2861  0.681
+
+B: real-shaped masks, all distances
+scenario                Real 20–65%  Heavy 65–90%  Very heavy 90–99%
+method                                                              
+CAMS + offset                 0.545         0.547              0.536
+CAMS-anchored IDW             0.698         0.635              0.574
+IDW                           0.685         0.623              0.540
+Nearest neighbour             0.695         0.655              0.550
+Time + IDW                    0.466         0.444              0.426
+Time-based fill               0.408         0.411              0.411
+U-Net fill                    0.701         0.633              0.554
+U-Net fill (CAMS base)        0.698         0.647              0.561
+U-Net fill (heavy)            0.688         0.637              0.550
+U-Net segment                 0.695         0.635              0.550
+scenario                Real 20–65%  Heavy 65–90%  Very heavy 90–99%
+method                                                              
+CAMS + offset                0.0780        0.0851             0.0838
+CAMS-anchored IDW            0.0423        0.0620             0.0748
+IDW                          0.0448        0.0654             0.0829
+Nearest neighbour            0.0474        0.0674             0.0853
+Time + IDW                   0.1413        0.1459             0.1489
+Time-based fill              0.1566        0.1621             0.1592
+U-Net fill                   0.0410        0.0606             0.0736
+U-Net fill (CAMS base)       0.0406        0.0582             0.0721
+U-Net fill (heavy)           0.0417        0.0596             0.0735
+U-Net segment                   NaN           NaN                NaN
+                   cases  dates  mask_share
+scenario                                   
+Heavy 65–90%         473     28    0.791504
+Real 20–65%          473     28    0.403564
+Very heavy 90–99%    473     28    0.958252
+
+C: full cloud (473 target patches, 28 dates; previous offset found for 93% of dates)
+                method   mae  mae_lo  mae_hi  coverage  iou_tuned  iou_tuned_lo  iou_tuned_hi mae_verdict iou_tuned_verdict
+              CAMS raw 0.120   0.104   0.137     1.000      0.506         0.372         0.642         NaN               NaN
+CAMS + previous offset 0.152   0.122   0.188     1.000      0.433         0.298         0.571       worse             worse
+       Time-based fill 0.159   0.136   0.183     0.854      0.411         0.289         0.548       worse             worse
+        Time else CAMS 0.152   0.128   0.176     1.000      0.421         0.295         0.546       worse             worse

@@ -1,0 +1,15 @@
+2024-25 gate: clear-sky AOD vs PM2.5 r = 0.584 [0.348, 0.714], n = 385 pairs on 30 dates -> PASS
+natural-gap pairs: 206 on 33 dates (median distance to visible 16 km, median visible share 0.09)
+
+Step 2 (result): Spearman r of filled value with PM2.5 under real cloud
+status                 method   n  spearman_r    lo    hi  diff_vs_IDW  diff_lo  diff_hi verdict
+result      Nearest neighbour 206       0.622 0.334 0.776       -0.001   -0.039    0.029     tie
+result                    IDW 206       0.624 0.335 0.776          NaN      NaN      NaN     NaN
+result        Time-based fill 158       0.553 0.259 0.714          NaN      NaN      NaN     NaN
+result             Time + IDW 206       0.582 0.341 0.718       -0.042   -0.177    0.104     tie
+result          CAMS + offset 206       0.635 0.362 0.773        0.012   -0.058    0.076     tie
+result      CAMS-anchored IDW 206       0.613 0.330 0.772       -0.010   -0.056    0.030     tie
+result             U-Net fill 206       0.626 0.343 0.771        0.002   -0.060    0.050     tie
+result          U-Net segment 206       0.626 0.342 0.770        0.002   -0.069    0.068     tie
+result     U-Net fill (heavy) 206       0.617 0.316 0.776       -0.007   -0.055    0.030     tie
+result U-Net fill (CAMS base) 206       0.603 0.314 0.765       -0.020   -0.085    0.032     tie

@@ -1,0 +1,7 @@
+,share_of_pixels
+Undefined (outside view),0.4646
+Cloudy,0.4448
+Clear,0.0797
+Possibly cloudy,0.0098
+Cloud shadow,0.0012
+  of which: clear but rejected (next to cloud / lower quality),0.0134

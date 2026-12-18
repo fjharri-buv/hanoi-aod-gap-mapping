@@ -1,0 +1,25 @@
+factor,level,method,cases,dates,mae,iou
+size,Small (20–35%),Nearest neighbour,395,26,0.0342,0.7747
+size,Small (20–35%),Inverse distance (IDW),395,26,0.0308,0.7684
+size,Small (20–35%),Time-based fill,395,26,0.15,0.3486
+size,Small (20–35%),Time + IDW,395,26,0.1297,0.413
+size,Medium (35–50%),Nearest neighbour,474,27,0.0394,0.7819
+size,Medium (35–50%),Inverse distance (IDW),474,27,0.0352,0.7927
+size,Medium (35–50%),Time-based fill,474,27,0.1577,0.4002
+size,Medium (35–50%),Time + IDW,474,27,0.1401,0.4793
+size,Large (50–65%),Nearest neighbour,550,27,0.0404,0.6862
+size,Large (50–65%),Inverse distance (IDW),550,27,0.0371,0.6984
+size,Large (50–65%),Time-based fill,550,27,0.1563,0.3867
+size,Large (50–65%),Time + IDW,550,27,0.1398,0.4461
+content,All high,Nearest neighbour,82,9,0.0663,0.9995
+content,All high,Inverse distance (IDW),82,9,0.062,1.0
+content,All high,Time-based fill,82,9,0.221,0.828
+content,All high,Time + IDW,82,9,0.221,0.8283
+content,All low,Nearest neighbour,307,12,0.0217,0.0
+content,All low,Inverse distance (IDW),307,12,0.0202,
+content,All low,Time-based fill,307,12,0.1087,0.0
+content,All low,Time + IDW,307,12,0.0965,0.0
+content,Mixed (edge in gap),Nearest neighbour,1030,26,0.0407,0.7228
+content,Mixed (edge in gap),Inverse distance (IDW),1030,26,0.0371,0.7302
+content,Mixed (edge in gap),Time-based fill,1030,26,0.1729,0.3912
+content,Mixed (edge in gap),Time + IDW,1030,26,0.1506,0.4617

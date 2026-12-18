@@ -1,0 +1,11 @@
+status,method,n,spearman_r,lo,hi,diff_vs_IDW,diff_lo,diff_hi,verdict
+result,Nearest neighbour,206,0.6221,0.3341,0.7763,-0.0014,-0.0393,0.0289,tie
+result,IDW,206,0.6236,0.3353,0.7759,,,,
+result,Time-based fill,158,0.5526,0.2586,0.7135,,,,
+result,Time + IDW,206,0.5816,0.3408,0.718,-0.042,-0.1772,0.1036,tie
+result,CAMS + offset,206,0.6355,0.3624,0.7733,0.0119,-0.0578,0.0759,tie
+result,CAMS-anchored IDW,206,0.6132,0.3297,0.7718,-0.0103,-0.0564,0.0303,tie
+result,U-Net fill,206,0.6259,0.343,0.7711,0.0023,-0.0601,0.05,tie
+result,U-Net segment,206,0.626,0.3425,0.7703,0.0025,-0.069,0.0681,tie
+result,U-Net fill (heavy),206,0.6167,0.3163,0.7762,-0.0069,-0.0551,0.0301,tie
+result,U-Net fill (CAMS base),206,0.6034,0.314,0.7648,-0.0202,-0.0851,0.0322,tie

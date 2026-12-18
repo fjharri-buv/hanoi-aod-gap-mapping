@@ -1,0 +1,12 @@
+{
+  "decision": "GO",
+  "deep_mae_idw": 0.0734,
+  "deep_mae_anchored": 0.06,
+  "deep_diff": -0.0134,
+  "deep_diff_ci": [
+    -0.0222,
+    -0.0061
+  ],
+  "deep_dates": 14,
+  "noise_floor": 0.077
+}

@@ -1,0 +1,14 @@
+method,metric,earlier,now,match
+IDW,mae,0.0244,0.0244,True
+CAMS + offset,mae,0.0436,0.0436,True
+CAMS-anchored IDW,mae,0.0233,0.0233,True
+U-Net fill,mae,0.0218,0.0218,True
+IDW,iou_tuned,0.5525,0.5525,True
+CAMS + offset,iou_tuned,0.2366,0.2366,True
+CAMS-anchored IDW,iou_tuned,0.5593,0.5593,True
+U-Net fill,iou_tuned,0.5801,0.5801,True
+U-Net segment,iou_tuned,0.5669,0.5669,True
+Nearest neighbour,mae,0.0264,0.0264,True
+IDW,mae,0.0244,0.0244,True
+Time-based fill,mae,0.0887,0.0887,True
+Time + IDW,mae,0.0843,0.0843,True

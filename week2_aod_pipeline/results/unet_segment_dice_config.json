@@ -1,0 +1,16 @@
+{
+  "epochs": 20,
+  "batch": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "base": 32,
+  "seed": 42,
+  "pos_weight_cap": 10.0,
+  "task": "segment",
+  "loss": "dice_bce",
+  "tag": "dice",
+  "device": "mps",
+  "threshold": 0.462,
+  "pos_weight": 1.0,
+  "best_val_loss": 0.40795
+}

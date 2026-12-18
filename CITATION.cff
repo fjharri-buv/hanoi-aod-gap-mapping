@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, data or models, please cite it as below."
+title: "Fill First or Segment Directly? Mapping High-Aerosol Areas Under Cloud Gaps, and Where It Stops Working Under Real Clouds"
+type: software
+authors:
+  - given-names: Thanh Thao
+    family-names: Bui
+  - given-names: Fraser
+    family-names: Harrison
+  - given-names: Manh Kien
+    family-names: Ton
+version: 1.0.0
+date-released: 2026-12-19
+license: MIT
+keywords:
+  - aerosol optical depth
+  - cloud gaps
+  - semantic segmentation
+  - U-Net
+  - MAIAC
+  - CAMS
+  - Hanoi
+references:
+  - type: dataset
+    title: "MODIS/Terra+Aqua Land Aerosol Optical Depth Daily L2G Global 1km SIN Grid V061"
+    authors:
+      - family-names: Lyapustin
+        given-names: Alexei
+      - family-names: Wang
+        given-names: Yujie
+    doi: 10.5067/MODIS/MCD19A2.061
+    year: 2022
+  - type: dataset
+    title: "CAMS global atmospheric composition forecasts"
+    authors:
+      - name: "Copernicus Atmosphere Monitoring Service"
+    doi: 10.24381/04a0b097
+    year: 2021

@@ -1,0 +1,18 @@
+{
+  "threshold": 0.462,
+  "threshold_sensitivity": 0.534,
+  "patch": 64,
+  "clear_min": 0.7,
+  "stride": 32,
+  "donors_per_target": 3,
+  "min_gap_pixels": 50,
+  "time_window_days": 3,
+  "seed": 42,
+  "tuned_cutoffs": {
+    "Nearest neighbour": 0.452,
+    "Inverse distance (IDW)": 0.452,
+    "Time-based fill": 0.392,
+    "Time + IDW": 0.402
+  },
+  "note": "Rows/cols of targets are inside the 200x200 Hanoi box (hanoi.npz). Mask ids index outside.npz[\"mask\"]."
+}

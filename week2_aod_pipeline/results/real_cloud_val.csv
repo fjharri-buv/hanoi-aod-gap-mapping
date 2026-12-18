@@ -1,0 +1,11 @@
+status,method,n,spearman_r,lo,hi,diff_vs_IDW,diff_lo,diff_hi,verdict
+exploratory (gate failed),Nearest neighbour,105,-0.0514,-0.2656,0.3105,0.0827,-0.0152,0.1869,tie
+exploratory (gate failed),IDW,105,-0.1341,-0.3275,0.2751,,,,
+exploratory (gate failed),Time-based fill,33,0.3064,-0.4347,0.5634,,,,
+exploratory (gate failed),Time + IDW,105,0.0436,-0.1945,0.3568,0.1777,-0.1881,0.5039,tie
+exploratory (gate failed),CAMS + offset,105,-0.2237,-0.4452,0.134,-0.0896,-0.2788,-0.0196,worse
+exploratory (gate failed),CAMS-anchored IDW,105,-0.1943,-0.3904,0.1916,-0.0602,-0.1745,0.0226,tie
+exploratory (gate failed),U-Net fill,105,-0.207,-0.4282,0.2155,-0.0729,-0.172,0.0039,tie
+exploratory (gate failed),U-Net segment,105,-0.1401,-0.3531,0.2051,-0.006,-0.1653,0.0942,tie
+exploratory (gate failed),U-Net fill (heavy),105,-0.1899,-0.4076,0.2421,-0.0558,-0.1408,0.0193,tie
+exploratory (gate failed),U-Net fill (CAMS base),105,-0.2052,-0.4123,0.2311,-0.0711,-0.1512,-0.0127,worse

@@ -1,0 +1,14 @@
+# Minimum versions; the exact environment we used is in requirements-lock.txt
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+torch>=2.2
+xarray>=2023.10
+netCDF4>=1.6
+requests>=2.31
+jupyter>=1.0
+ipykernel>=6.25
+nbformat>=5.9
+# only for re-downloading CAMS (01_download_cams.py)
+cdsapi>=0.7

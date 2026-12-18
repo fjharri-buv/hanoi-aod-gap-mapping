@@ -1,0 +1,5 @@
+scenario,method,cutoff,dates,mae,mae_lo,mae_hi,coverage,coverage_lo,coverage_hi,iou_tuned,iou_tuned_lo,iou_tuned_hi,mae_gain_vs_CAMS_raw,mae_verdict,iou_tuned_gain_vs_CAMS_raw,iou_tuned_verdict
+Full cloud 100%,CAMS raw,0.422,17,0.1002,0.0801,0.1227,1.0,1.0,1.0,0.1609,0.0621,0.2679,,,,
+Full cloud 100%,CAMS + previous offset,0.422,17,0.08,0.0619,0.0991,1.0,1.0,1.0,0.1874,0.0709,0.3106,0.0202,tie,0.0119,tie
+Full cloud 100%,Time-based fill,0.392,17,0.0898,0.0739,0.1077,0.9148,0.8046,0.9825,0.1059,0.0491,0.1714,0.0104,tie,-0.0285,tie
+Full cloud 100%,Time else CAMS,0.402,17,0.0881,0.0712,0.1053,1.0,1.0,1.0,0.114,0.0529,0.1817,0.0121,tie,-0.0184,tie
