@@ -112,6 +112,7 @@ Cut-offs were tuned on this winter, so these numbers are optimistic. IoU cannot 
 | If you want to… | Go to |
 |---|---|
 | Understand the idea in 5 minutes | [docs/01_big_picture.md](docs/01_big_picture.md) |
+| Review the exploratory NCA results on validation cases | [Neural cellular automata](experiments/nca/README.md) |
 | See it work, with pictures, on your laptop | [notebooks/demo_end_to_end.ipynb](notebooks/demo_end_to_end.ipynb) (CPU, a few minutes, no API keys) |
 | Read every detail, from data to results | [docs/](docs/README.md): data → benchmark → methods → results |
 | Re-run the whole pipeline | [docs/06_reproduce.md](docs/06_reproduce.md) |

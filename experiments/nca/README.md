@@ -1,0 +1,110 @@
+# Neural cellular automata for Hanoi AOD gap filling
+
+**Exploratory validation, winter 2023-24.** The four-winter NCA with a CAMS starting
+map reduced mean absolute error by 12.3% against CAMS-anchored IDW. High-AOD overlap
+rose by 1.44 percentage points. Expanding training from one winter to four reduced
+error further under the same CAMS setup, with no clear gain in overlap.
+
+These experiments use simulated gaps. The team's frozen test benchmark and conclusions
+are unchanged. No NCA was scored on the 2024-25 test winter.
+
+## Reproduce the comparison on CPU
+
+From the repository root, use Python 3.12 with NumPy and SciPy. Install h5py
+for standard NetCDF/HDF5 input. The exact released forecast also has a checksum-guarded
+reader for environments without h5py. No downloads of satellite data, credentials,
+GPU or training runs are required for validation.
+
+```sh
+python -m pip install numpy scipy h5py
+python experiments/nca/replay.py --pilots
+```
+
+Omit `--pilots` for the main three tables alone. The script reconstructs the
+validation inputs, checks masking and gradients, and compares the resulting CSVs
+against [results](results) with absolute tolerance 0.000001. It copies the shipped
+[models](models) into an ignored `work/` folder and stops if that folder already
+exists. Rename the folder before starting a separate run. To check an existing
+complete run, use `python experiments/nca/replay.py --pilots --verify-only`.
+Run with assertions enabled. See [training and environment](TRAINING.md) for
+retraining, platform differences and the original software warning.
+
+## Main results
+
+All columns use the same 999 masked patches. Lower MAE and higher intersection
+over union (IoU) are better. Each pair of NCA columns uses identical weights.
+
+| Model | Cases per epoch | MAE with IDW | MAE with CAMS | IoU with IDW | IoU with CAMS |
+|---|---:|---:|---:|---:|---:|
+| Interpolation alone | - | 0.02437 | 0.02333 | 54.90% | 55.72% |
+| Pilot, sampled from four winters | 2,048 | 0.02216 | 0.02125 | 56.66% | 57.60% |
+| One winter | 16,020 | 0.02183 | 0.02083 | 56.57% | 57.52% |
+| Four winters | 78,477 | 0.02153 | 0.02046 | 56.70% | 57.17% |
+
+[Summary by gap depth](results/full_results/summary.csv) /
+[Scores by date](results/full_results/daily.csv) /
+[Paired differences](results/full_results/paired.csv)
+
+- **Effect of the NCA.** Against CAMS-anchored IDW, the four-winter model changed
+  MAE by -0.00287 (95% paired interval -0.00336 to -0.00239). The IoU difference
+  was +1.44 percentage points (+0.35 to +2.63).
+- **Effect of the longer training run.** With CAMS, four winters versus one changed
+  MAE by -0.00037 (-0.00048 to -0.00027) and IoU by -0.35 points (-1.66 to +0.46).
+  More examples also meant more optimisation steps. The pilot used a different batch
+  size and epoch count. These runs cannot isolate the effect of data volume.
+- **Large gaps.** At least 16 grid cells from the nearest visible observation,
+  adding CAMS to the four-winter NCA reduced MAE from 0.07110 to 0.05733.
+  IoU remained low at 10.38%. A closer numerical prediction can still fall on
+  the wrong side of the high-AOD threshold.
+
+![Validation MAE and high-AOD overlap over 20 epochs](results/full_results/validation.png)
+
+## What the model does
+
+1. Hide the donor mask before building inputs. In each 64 by 64 patch, interpolate
+   from the eight nearest visible values using inverse squared distance (IDW).
+   For the CAMS variant, interpolate visible satellite minus forecast residuals
+   and add the forecast back. The forecast is sampled at the overpass time and grid.
+2. Use [one shared rule](nca.py) at each missing cell for eight synchronous steps.
+   The wide model uses 14 inputs, eight tanh units and a scalar update (120 weights).
+   Inputs describe the starting map, missingness, distance and evolving correction
+   using neighbours at radii 1, 2 and 4. Visible observations stay fixed.
+3. In the main comparison every model trained with plain IDW. CAMS changes the
+   starting map at inference. The separate matched pilot below also tested CAMS
+   during training.
+4. Score only originally valid retrievals hidden by the simulated gap. Pool pixels
+   within each date, then weight dates equally. The 1,637,373 pixel occurrences
+   include repeats. MAE uses 17 dates. Fixed IoU uses 11 dates with nonempty union.
+   True and predicted high AOD both use 0.462. The additional iou452 column lowers
+   only the prediction cutoff to 0.452. Near, middle and deep use distances under 4,
+   4 to under 16 and at least 16 native grid cells, respectively.
+
+Paired intervals resample common dates 10,000 times (seed 42). Empty unions are
+undefined. Zero overlaps with nonempty unions are retained. Intervals omit
+uncertainty from model selection, temporal dependence and training seeds.
+The main comparison used one seed. Training patches are outside Hanoi but some
+dates overlap validation. These results cannot establish accuracy beneath real
+clouds, surface PM2.5 accuracy or a ranking against the team's test scores.
+
+## Earlier experiments
+
+| Experiment | What changed | Evidence |
+|---|---|---|
+| Local update rule | Eight fixed smoothing steps, nearest-cell NCA and wider NCA gave IoUs of 55.66%, 55.91% and 56.66%. The wider rule was developed after inspecting validation. | [Pilot](results/summary.csv) and [smoothing sweep](results/smoothing.csv) |
+| CAMS at inference | The same wide pilot weights achieved 56.66% on IDW and 57.60% on anchored IDW. This is the pilot row above. | [Transfer](results/cams_results/transfer.csv) |
+| CAMS during training | On 512 matched cases from 2023-24, mean IoU was 55.73% for IDW, 55.86% with forecast features and 56.81% with an anchored starting map. Compare within this pilot only. | [Three seeds](results/cams_results/summary.csv) and [paired intervals](results/cams_results/paired.csv) |
+
+The smoothing sweep reports nearest-cell NCA minus fixed smoothing. Matched runs
+used seeds 42, 43 and 44, averaging by date before resampling. The feature variant
+adds two channels, bias-adjusted forecast minus IDW and anchored fill minus IDW
+(136 weights). The other two use 120 weights.
+
+## Sources
+
+See [data licences and attribution](../../DATA_LICENSES.md). Inputs are derived from
+[NASA MAIAC MCD19A2.061](https://doi.org/10.5067/MODIS/MCD19A2.061) and
+[CAMS global atmospheric composition forecasts](https://doi.org/10.24381/04a0b097).
+Generated using Copernicus Atmosphere Monitoring Service information 2026.
+Forecast fields were interpolated and combined with observed residuals under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither ECMWF nor the EU
+endorses this work.
