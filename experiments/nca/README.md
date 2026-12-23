@@ -99,6 +99,17 @@ IoU over 11):
 | NCA four winters (CAMS) − U-Net fill | not matched: 4 winters, about 5× more updates | −0.00134 (−0.00182 to −0.00088), NCA better | −0.21 (−1.59 to +1.13), no clear difference |
 | NCA four winters (CAMS) − U-Net fill (CAMS base) | not matched, as above | −0.00155 (−0.00199 to −0.00111), NCA better | +0.22 (−1.82 to +1.87), no clear difference |
 
+**Independent check.** [crosscheck_v1.py](crosscheck_v1.py) runs the frozen v1 pipeline
+(`week2_aod_pipeline/10_evaluate_test.py`) on the validation cases and adds the NCA predictions as extra methods.
+It then scores everything in one call of the frozen v1 `score()`. In the release environment:
+- the hidden pixels and truth are identical;
+- IDW differs in 85 of 1,637,373 pixels, by one float16 rounding step, and none of them changes side of a cut-off;
+- the v1 methods reproduce `valcheck_results.csv`;
+- all four NCA runs match the table above to 6 decimals.
+
+The NCA and v1 U-Net fill also train on identical cases: the same 16,020 patch–mask pairs, in the same order.
+The script needs `data/CAMS/cams_hanoi.npz`, which the demo notebook rebuilds.
+
 **How to read this.**
 - **Like for like:** under the only fully matched comparison, the NCA and U-Net fill
   are tied.
