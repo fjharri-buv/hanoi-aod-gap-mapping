@@ -2,7 +2,7 @@
 
 **Exploratory validation, winter 2023-24.** The four-winter NCA with a CAMS starting
 map reduced mean absolute error by 12.3% against CAMS-anchored IDW. High-AOD overlap
-rose by 1.44 percentage points. Expanding training from one winter to four reduced
+rose by 1.42 percentage points. Expanding training from one winter to four reduced
 error further under the same CAMS setup, with no clear gain in overlap.
 
 These experiments use simulated gaps. The team's frozen test benchmark and conclusions
@@ -22,7 +22,12 @@ python experiments/nca/replay.py --pilots
 
 Omit `--pilots` for the main three tables alone. The script reconstructs the
 validation inputs, checks masking and gradients, and compares the resulting CSVs
-against [results](results) with absolute tolerance 0.000001. It copies the shipped
+against [results](results) with absolute tolerance 0.000001. The reference tables
+were generated in the release environment (`requirements-lock.txt`), where the IDW
+baseline reproduces the frozen v1 validation scores exactly. Other NumPy/SciPy builds
+change IDW slightly; the original run on another build differed by at most 0.0007
+in overall IoU and 0.004 in subgroups, with no change to any conclusion below.
+The replay copies the shipped
 [models](models) into an ignored `work/` folder and stops if that folder already
 exists. Rename the folder before starting a separate run. To check an existing
 complete run, use `python experiments/nca/replay.py --pilots --verify-only`.
@@ -36,10 +41,10 @@ over union (IoU) are better. Each pair of NCA columns uses identical weights.
 
 | Model | Cases per epoch | MAE with IDW | MAE with CAMS | IoU with IDW | IoU with CAMS |
 |---|---:|---:|---:|---:|---:|
-| Interpolation alone | - | 0.02437 | 0.02333 | 54.90% | 55.72% |
-| Pilot, sampled from four winters | 2,048 | 0.02216 | 0.02125 | 56.66% | 57.60% |
-| One winter | 16,020 | 0.02183 | 0.02083 | 56.57% | 57.52% |
-| Four winters | 78,477 | 0.02153 | 0.02046 | 56.70% | 57.17% |
+| Interpolation alone | - | 0.02437 | 0.02333 | 54.89% | 55.74% |
+| Pilot, sampled from four winters | 2,048 | 0.02216 | 0.02125 | 56.68% | 57.59% |
+| One winter | 16,020 | 0.02183 | 0.02084 | 56.50% | 57.47% |
+| Four winters | 78,477 | 0.02153 | 0.02046 | 56.67% | 57.16% |
 
 [Summary by gap depth](results/full_results/summary.csv) /
 [Scores by date](results/full_results/daily.csv) /
@@ -47,14 +52,14 @@ over union (IoU) are better. Each pair of NCA columns uses identical weights.
 
 - **Effect of the NCA.** Against CAMS-anchored IDW, the four-winter model changed
   MAE by -0.00287 (95% paired interval -0.00336 to -0.00239). The IoU difference
-  was +1.44 percentage points (+0.35 to +2.63).
+  was +1.42 percentage points (+0.35 to +2.60).
 - **Effect of the longer training run.** With CAMS, four winters versus one changed
-  MAE by -0.00037 (-0.00048 to -0.00027) and IoU by -0.35 points (-1.66 to +0.46).
+  MAE by -0.00037 (-0.00048 to -0.00026) and IoU by -0.31 points (-1.52 to +0.44).
   More examples also meant more optimisation steps. The pilot used a different batch
   size and epoch count. These runs cannot isolate the effect of data volume.
 - **Large gaps.** At least 16 grid cells from the nearest visible observation,
-  adding CAMS to the four-winter NCA reduced MAE from 0.07110 to 0.05733.
-  IoU remained low at 10.38%. A closer numerical prediction can still fall on
+  adding CAMS to the four-winter NCA reduced MAE from 0.07106 to 0.05730.
+  IoU remained low at 10.33%. A closer numerical prediction can still fall on
   the wrong side of the high-AOD threshold.
 
 ![Validation MAE and high-AOD overlap over 20 epochs](results/full_results/validation.png)
@@ -90,9 +95,9 @@ clouds, surface PM2.5 accuracy or a ranking against the team's test scores.
 
 | Experiment | What changed | Evidence |
 |---|---|---|
-| Local update rule | Eight fixed smoothing steps, nearest-cell NCA and wider NCA gave IoUs of 55.66%, 55.91% and 56.66%. The wider rule was developed after inspecting validation. | [Pilot](results/summary.csv) and [smoothing sweep](results/smoothing.csv) |
-| CAMS at inference | The same wide pilot weights achieved 56.66% on IDW and 57.60% on anchored IDW. This is the pilot row above. | [Transfer](results/cams_results/transfer.csv) |
-| CAMS during training | On 512 matched cases from 2023-24, mean IoU was 55.73% for IDW, 55.86% with forecast features and 56.81% with an anchored starting map. Compare within this pilot only. | [Three seeds](results/cams_results/summary.csv) and [paired intervals](results/cams_results/paired.csv) |
+| Local update rule | Eight fixed smoothing steps, nearest-cell NCA and wider NCA gave IoUs of 55.63%, 55.86% and 56.68%. The wider rule was developed after inspecting validation. | [Pilot](results/summary.csv) and [smoothing sweep](results/smoothing.csv) |
+| CAMS at inference | The same wide pilot weights achieved 56.68% on IDW and 57.59% on anchored IDW. This is the pilot row above. | [Transfer](results/cams_results/transfer.csv) |
+| CAMS during training | On 512 matched cases from 2023-24, mean IoU was 55.71% for IDW, 55.81% with forecast features and 56.82% with an anchored starting map. Compare within this pilot only. | [Three seeds](results/cams_results/summary.csv) and [paired intervals](results/cams_results/paired.csv) |
 
 The smoothing sweep reports nearest-cell NCA minus fixed smoothing. Matched runs
 used seeds 42, 43 and 44, averaging by date before resampling. The feature variant
