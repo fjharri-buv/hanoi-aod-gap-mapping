@@ -4,6 +4,10 @@
 map reduced mean absolute error by 12.3% against CAMS-anchored IDW. High-AOD overlap
 rose by 1.42 percentage points. Expanding training from one winter to four reduced
 error further under the same CAMS setup, with no clear gain in overlap.
+Against the team's v1 U-Nets on the same cases, with the same training data and budget,
+the NCA (120 weights) ties U-Net fill on both error and overlap. With a CAMS starting
+map it has lower error than U-Net fill (CAMS base), but no clear gain in overlap
+([comparison](#comparison-with-the-v1-models-same-cases-same-scoring)).
 
 These experiments use simulated gaps. The team's frozen test benchmark and conclusions
 are unchanged. No NCA was scored on the 2024-25 test winter.
@@ -63,6 +67,48 @@ over union (IoU) are better. Each pair of NCA columns uses identical weights.
   the wrong side of the high-AOD threshold.
 
 ![Validation MAE and high-AOD overlap over 20 epochs](results/full_results/validation.png)
+
+## Comparison with the v1 models (same cases, same scoring)
+
+The v1 rows are the frozen release scores
+(`week2_aod_pipeline/results/valcheck_per_date.csv`). Both sides use the same 999
+cases, the same 0.462 threshold, the same per-date pooling and the same dates.
+[compare_v1.py](compare_v1.py) first checks that IDW is identical on every date,
+so both sides come from the same inputs. The CAMS-anchored IDW row here is the v1
+implementation; the NCA tables above use their own float16 copy, which differs by
+at most 0.0004 IoU. IoU uses the 0.462 cut-off for every
+method. The 0.452 cut-off gives the same picture (see the CSVs).
+
+| Method | Training data | Updates | Start map | Weights chosen by | MAE | IoU |
+|---|---|---:|---|---|---:|---:|
+| IDW | – | – | – | – | 0.02437 | 54.89% |
+| CAMS-anchored IDW | – | – | – | – | 0.02333 | 55.75% |
+| v1 U-Net fill | 2023-24, 16,020 cases | 5,000 | IDW | lowest loss on these validation cases | 0.02180 | 57.37% |
+| v1 U-Net fill (CAMS base) | 2023-24, heavy masks | 20 epochs | CAMS-anchored IDW | lowest loss on these validation cases | 0.02201 | 56.95% |
+| NCA one winter | 2023-24, 16,020 cases | 5,020 | IDW | final epoch; design chosen after viewing validation | 0.02183 | 56.50% |
+| NCA one winter | same weights | 5,020 | CAMS-anchored IDW | as above | 0.02084 | **57.47%** |
+| NCA four winters | 2020-21 to 2023-24, 78,477 cases | 24,540 | CAMS-anchored IDW | as above | **0.02046** | 57.16% |
+
+Paired differences (NCA minus v1; 95% interval over common dates; MAE over 17 dates,
+IoU over 11):
+
+| Comparison | Settings | MAE | IoU (points) |
+|---|---|---|---|
+| NCA one winter (IDW) − U-Net fill | **matched**: same data, updates and start map | +0.00003 (−0.00043 to +0.00051), no clear difference | −0.87 (−1.84 to +0.23), no clear difference |
+| NCA one winter (CAMS) − U-Net fill (CAMS base) | same data and start map; NCA trained on an IDW start | −0.00118 (−0.00158 to −0.00076), NCA better | +0.53 (−0.46 to +1.59), no clear difference |
+| NCA four winters (CAMS) − U-Net fill | not matched: 4 winters, about 5× more updates | −0.00134 (−0.00182 to −0.00088), NCA better | −0.21 (−1.59 to +1.13), no clear difference |
+| NCA four winters (CAMS) − U-Net fill (CAMS base) | not matched, as above | −0.00155 (−0.00199 to −0.00111), NCA better | +0.22 (−1.82 to +1.87), no clear difference |
+
+**How to read this.**
+- **Like for like:** under the only fully matched comparison, the NCA and U-Net fill
+  are tied.
+- **Where the NCA wins:** its lower MAE appears when it starts from the CAMS-anchored
+  map. Its high/not-high map (IoU) is not clearly better than either U-Net.
+- **Selection favours both sides:** the v1 U-Nets kept the checkpoint with the lowest
+  loss on these validation cases, and the NCA design was chosen after viewing them.
+- **What this does not show:** these are validation-winter results only. They are
+  not a test result, and they do not say how the NCA performs under the v2
+  leave-one-winter-out protocol.
 
 ## What the model does
 

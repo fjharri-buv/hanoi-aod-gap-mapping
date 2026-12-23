@@ -59,6 +59,8 @@ def main():
         scripts.extend(["evaluate", "smoothing", "cams_eval", "cams_transfer"])
     for script in scripts:
         subprocess.run([sys.executable, str(HERE / (script + ".py"))], check=True)
+    # Same-settings comparison with the frozen v1 scores (also checks that IDW is identical).
+    subprocess.run([sys.executable, str(HERE / "compare_v1.py"), "--work"], check=True)
     print("Outputs saved under", WORK)
     verify(args.pilots)
 
